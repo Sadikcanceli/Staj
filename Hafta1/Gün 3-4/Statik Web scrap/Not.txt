@@ -1,0 +1,9 @@
+quotes to scrape dosyasının içindekileri https://quotes.toscrape.com/ sitesinden çektim 
+
+hürriyet_haberler dosyasında hürriyetin h1 h2 h3 balıklarında olan haber başlıklarını çektim 
+ama sitenin en tepesinde bulunan gündem haberleri yoktu onları almak için kodu güncelledim ve 
+hürriyet_tepe_mansetler dosyasına attım 
+
+son olarak da wikipedidan bir bir yazının başlık ve linki dışında içeriğini de çekmeyi denemek için 
+wikipedi_makale dosyasına osmanlı imparatorluğunu anlatan metinleri tam olarak çektim 
+sağda solda bulunan sidebarları çekmeden sadece metin olan kısımları aldım 

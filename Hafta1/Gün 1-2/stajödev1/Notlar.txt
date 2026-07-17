@@ -1,0 +1,31 @@
+json yapısı kullanmayıp normal bir liste yapsak 
+
+kullanici = ["Sadik", 21, "Bilgisayar Mühendisliği", 2.65, True]
+
+verimizi bu şekilde yazardık ama örnek dosyadaki gibi json olarak yazmak 
+bize bazı avantajlat sağlar
+
+mesela veriyi etiketleme imkanı sunar burada normal liste yapısına baktığımızda
+2.65 ne, 21 ne bunları dışarıdan bakan biris anlayamaz 
+sadece tanımı yapan ve tanımı yapan kişinin paylaştığı kişiler bilebilir 
+
+bu etiketleme sayesinde json yapay zeka alanında da çok fazla tercih edilir 
+normal listelerde verideki bağlam korunamadığı için yapay zeka modeli bu veriyi işlemede sıkıntı çeker
+ama json yapısında "yas": 21 dediğimizde model bunun yaş verisi olduğunu bilir ona göre işler ve kullanır
+
+ayrıca bir yapay zeka modeli çalışırken aynı anda sunucuyla veritabanıyla iletişime geçmesi gerekir 
+bu iletişimde json bu farklı yapıların ve sistemlrin hatasız haberleşmesini sağlar 
+
+
+
+ikinci kısımda sql ve nosql arasındaki farka gelirsek 
+
+normal sql de veri excel gibi satır sutün formatında tutulmak zorunda katı bir şekilde belirlenmiştir
+
+ normal sql veri bütünlüğünün korunmasının çok kritik olduğu yerlede mesela bankacılık uygulamaları
+ gibi uygulamalarda kullanılır
+
+nosql de verilei daha esnek json gibi anahtar-değer yapısı gibi farklı yapılarda saklamaya imkan sağlayan 
+yapıdır
+ nosql ise verilerin anlık olarak sürekli değiştiği güncellendiği yapılarda mesela sosyal medya uygulamaları
+ gibi her saniye yeni şeyler paylaşılan silinen yerlerde kullanılır

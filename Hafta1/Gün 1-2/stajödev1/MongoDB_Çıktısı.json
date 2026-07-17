@@ -1,0 +1,18 @@
+[{
+  "_id": {
+    "$oid": "6a54e808d7f7b48565bdaee7"
+  },
+  "ad": "Ali",
+  "soyad": "Yılmaz",
+  "bolum": "Bilgisayar Mühendisliği",
+  "aldigi_dersler": [
+    {
+      "ders_adi": "Nesne Yönelimli Programlama",
+      "kredi": 4
+    },
+    {
+      "ders_adi": "Veritabanı Yönetim Sistemleri",
+      "kredi": 3
+    }
+  ]
+}]
