@@ -1,0 +1,1300 @@
+===== Benchmark_Testi.pdf =====
+Derin Öğrenme Framework Analizi 
+■ Bölüm-1: PyTorch ve TensorFlow Nedir?
+PyTorch Nedir?
+PyTorch, Meta (eski adıyla Facebook) tarafından geliştirilen açık kaynaklı bir derin öğrenme (Deep
+Learning) framework'üdür. Yapay zekâ, makine öğrenmesi ve özellikle derin öğrenme projelerinde
+yaygın olarak kullanılmaktadır. Esnek yapısı, anlaşılır sözdizimi ve güçlü hata ayıklama (debugging)
+desteği sayesinde hem akademik araştırmalarda hem de endüstriyel uygulamalarda önemli bir
+yere sahiptir.
+PyTorch'un en temel yapı taşları Tensor, Autograd ve Neural Network modülleridir. Tensor yapıları
+sayesinde GPU üzerinde yüksek performanslı işlemler gerçekleştirilebilirken, Autograd sistemi
+sayesinde Backpropagation ve Gradient hesaplamaları otomatik olarak yapılabilmektedir.
+Günümüzde HuggingFace ekosistemindeki birçok model ve kütüphane PyTorch desteği
+sunmaktadır. Ayrıca Llama, Qwen, DeepSeek, Mistral ve Gemma gibi popüler büyük dil
+modellerinin (LLM) geliştirilmesinde ve eğitilmesinde yaygın olarak kullanılmaktadır.
+TensorFlow Nedir?
+TensorFlow, Google tarafından geliştirilen açık kaynaklı bir makine öğrenmesi ve derin öğrenme
+framework'üdür. İlk olarak 2015 yılında yayınlanan TensorFlow, uzun yıllar boyunca yapay zekâ
+alanındaki en popüler framework'lerden biri olmuştur.
+TensorFlow; sunucu, masaüstü, mobil ve gömülü sistemler gibi farklı platformlarda çalışabilmesiyle
+öne çıkmaktadır. Özellikle TensorFlow Lite sayesinde eğitilmiş modeller mobil cihazlar ve düşük
+donanımlı sistemler üzerinde çalıştırılabilmektedir.
+TensorFlow, Keras isimli yüksek seviyeli API ile birlikte kullanılmaktadır. Bu sayede kullanıcılar daha
+az kod yazarak derin öğrenme modelleri geliştirebilmektedir. Ayrıca Google'ın TensorBoard aracı
+sayesinde model eğitim süreçleri görselleştirilebilmekte ve analiz edilebilmektedir.
+TensorFlow günümüzde hâlâ aktif olarak kullanılmasına rağmen, özellikle akademik araştırmalar
+ve Transformer tabanlı modern yapay zekâ modellerinde PyTorch'un daha fazla tercih edildiği
+gözlemlenmektedir.
+
+■ Bölüm-2: Avantajlar ve Dezavantajlar
+PyTorch
+Avantajları
+Öğrenmesi ve kullanması görece daha kolaydır.
+Python diline oldukça yakın bir sözdizimine sahiptir.
+Dynamic Computation Graph yapısı sayesinde hata ayıklama işlemleri daha rahattır.
+Akademik araştırmalarda ve makale implementasyonlarında yaygın olarak kullanılmaktadır.
+HuggingFace ile güçlü entegrasyona sahiptir.
+NLP, Transformer ve LLM alanlarında oldukça popülerdir.
+GPU desteği güçlüdür.
+Büyük ve aktif bir topluluğa sahiptir.
+Hızlı prototipleme ve deneysel çalışmalar için uygundur.
+Dezavantajları
+TensorFlow Lite benzeri mobil çözümleri TensorFlow kadar gelişmiş değildir.
+Bazı kurumsal ve eski üretim ortamlarında TensorFlow kadar yaygın kullanılmayabilir.
+Büyük ölçekli dağıtık sistemlerde ek yapılandırmalar gerekebilir.
+Mobil ve gömülü sistemler için TensorFlow kadar kapsamlı araç desteği sunmamaktadır.
+TensorFlow
+Avantajları
+Google tarafından desteklenmektedir.
+TensorFlow Lite sayesinde mobil ve gömülü sistemlerde güçlüdür.
+TensorBoard aracı ile eğitim süreçleri kolayca analiz edilebilir.
+Production (üretim) ortamlarında uzun yıllardır kullanılmaktadır.
+Keras API sayesinde model geliştirme süreci kolaylaştırılmıştır.
+Çok sayıda platform ve cihaz desteğine sahiptir.
+Büyük ve köklü bir ekosisteme sahiptir.
+Dezavantajları
+PyTorch'a kıyasla öğrenme eğrisi daha yüksek olabilir.
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+
+Hata ayıklama süreçleri bazı durumlarda daha karmaşık olabilmektedir.
+Akademik makalelerde ve modern LLM çalışmalarında PyTorch kadar yaygın tercih
+edilmemektedir.
+Daha karmaşık mimarilerde kod okunabilirliği PyTorch'a göre daha düşük olabilir.
+HuggingFace ve Transformer ekosisteminde PyTorch kadar baskın değildir.
+Genel Değerlendirme
+PyTorch ve TensorFlow, günümüzün en güçlü derin öğrenme framework'leri arasında yer
+almaktadır. Ancak kullanım amaçları ve öne çıktıkları alanlar farklılık göstermektedir.
+Yapay zekâ araştırmaları, Transformer modelleri, NLP ve büyük dil modelleri (LLM) için PyTorch
+daha yaygın bir tercih olarak öne çıkmaktadır.
+Mobil uygulamalar, TensorFlow Lite ve gömülü sistemler söz konusu olduğunda TensorFlow
+önemli avantajlar sunmaktadır.
+Computer Vision, veri analizi ve genel derin öğrenme projelerinde ise her iki framework de
+başarılı sonuçlar verebilmektedir.
+■ Bölüm-3: Kod Karmaşıklığı ve Geliştirici Deneyimi
+Kod karmaşıklığı açısından değerlendirildiğinde PyTorch; şeffaf ve sezgisel yapısı sayesinde yüksek
+okunabilirlik sunarken, eğitim döngüsü gibi temel süreçlerin açıkça ve manuel olarak
+tanımlanmasını gerektirdiği için yapısal olarak daha uzun bir kod tabanı oluşturmaktadır.
+Örneğin PyTorch'ta bir modelin eğitimi sırasında veri yükleme, Forward Pass, Loss hesaplama,
+Backpropagation ve Optimizer adımları geliştirici tarafından açık bir şekilde tanımlanmaktadır. Bu
+durum başlangıçta daha fazla kod yazılmasına neden olsa da, modelin eğitim sürecinin ayrıntılı
+olarak anlaşılmasını ve hata ayıklama süreçlerinin kolaylaşmasını sağlamaktadır.
+TensorFlow ise özellikle Keras API sayesinde daha yüksek seviyeli bir yaklaşım sunmaktadır.
+model.fit() gibi yöntemler sayesinde eğitim sürecinin önemli bir kısmı framework tarafından
+otomatik olarak yönetilmektedir. Bu durum geliştiricinin daha az kod yazarak hızlı bir şekilde
+prototip oluşturmasına olanak sağlamaktadır.
+Kod okunabilirliği açısından değerlendirildiğinde PyTorch'un daha sezgisel ve Python diline yakın
+bir yapıya sahip olduğu görülmektedir. Özellikle akademik çalışmalarda ve araştırma projelerinde,
+eğitim sürecinin her adımının açıkça görülebilmesi önemli bir avantaj sağlamaktadır.
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+
+Öte yandan TensorFlow'un daha soyut bir yapı sunması, basit projelerde geliştirme hızını
+artırırken, karmaşık hata senaryolarında ve detaylı özelleştirmelerde dezavantaj
+oluşturabilmektedir.
+Bu bağlamda;
+Hızlı prototipleme ve eğitim süreçlerinin ayrıntılı kontrolü için PyTorch,
+Daha az kod ile hızlı model geliştirme ve Google ekosistemi entegrasyonu için TensorFlow,
+uygun seçenekler olarak değerlendirilebilir. 
+■ Bölüm-4: Benchmark Çalışması
+Test Ortamı
+Benchmark çalışmaları aşağıdaki sistem üzerinde gerçekleştirilmiştir:
+Bileşen
+Donanım
+İşlemci
+AMD Ryzen 7 7700X
+Ekran Kartı
+NVIDIA GeForce RTX 5070
+Veri Seti
+CIFAR-10
+Epoch Sayısı
+5
+CPU Thread Sayısı
+4
+PyTorch Worker Sayısı
+2
+CIFAR-10 veri seti; 10 farklı sınıfa ait toplam 60.000 adet 32x32 piksel renkli görüntüden
+oluşmaktadır ve görüntü sınıflandırma problemlerinde yaygın olarak kullanılmaktadır.
+• 
+• 
+
+CPU Benchmark Sonuçları
+TensorFlow (CPU)
+Metrik
+Sonuç
+Toplam Süre
+35.31 saniye
+Son Accuracy
+%77.95
+Son Loss
+0.6346
+PyTorch (CPU)
+Metrik
+Sonuç
+Toplam Süre
+73.84 saniye
+Son Ortalama Loss
+0.7145
+CPU üzerinde gerçekleştirilen testlerde TensorFlow'un belirgin bir performans avantajı gösterdiği
+görülmektedir. TensorFlow, CIFAR-10 veri seti üzerinde eğitimi yaklaşık 35 saniyede tamamlarken,
+PyTorch aynı işlemi yaklaşık 74 saniyede tamamlamıştır.
+Bu sonuçlara göre TensorFlow'un CPU tabanlı eğitim senaryolarında daha iyi optimize edilmiş bir
+performans sunduğu söylenebilir.
+GPU Benchmark Sonuçları
+TensorFlow (GPU)
+Metrik
+Sonuç
+Toplam Süre
+17.46 saniye
+Son Accuracy
+%76.76
+Son Loss
+0.6710
+
+PyTorch (GPU)
+Metrik
+Sonuç
+Toplam Süre
+16.70 saniye
+Son Ortalama Loss
+0.6667
+GPU üzerinde gerçekleştirilen benchmark sonuçları incelendiğinde, iki framework'ün birbirine
+oldukça yakın performans sergilediği görülmektedir. Bununla birlikte PyTorch, yaklaşık 16.70
+saniyelik toplam çalışma süresiyle TensorFlow'dan az da olsa daha hızlı sonuç vermiştir.
+Ayrıca son epoch sonunda elde edilen Loss değerleri karşılaştırıldığında PyTorch'un küçük bir
+farkla daha düşük Loss değerine ulaştığı gözlemlenmiştir.
+
+===== LLM_Analizleri.pdf =====
+2026 Büyük Dil Modelleri (LLM) Analizi:
+Mimari, Performans ve Teknolojik
+Karşılaştırma
+1. LLM Nedir?
+Büyük Dil Modelleri (Large Language Models - LLM), milyarlarca hatta trilyonlarca parametreye
+sahip, Transformer mimarisi üzerine inşa edilmiş derin öğrenme sistemleridir. Temel amaçları;
+doğal dili anlamak, üretmek ve karmaşık problemler üzerinde muhakeme gerçekleştirmektir.
+Modern LLM'ler üç temel eğitim aşamasından geçmektedir:
+Pre-Training
+Supervised Fine-Tuning (SFT)
+RLHF / Alignment süreçleri
+2026 yılı itibarıyla LLM'ler yalnızca metin üreten sistemler olmaktan çıkmış, aşağıdaki yeteneklere
+sahip agent tabanlı sistemlere dönüşmüştür:
+Kod üretimi
+Uzun süreli görev planlama
+Çok adımlı muhakeme
+Multimodal veri işleme
+Araç kullanımı (Tool Use)
+Otonom ajan davranışları
+Ayrıca sektör genelinde üç büyük değişim gözlemlenmektedir:
+Sparse Mixture of Experts (MoE) mimarilerinin yaygınlaşması.
+Milyonlarca tokenlık bağlam pencerelerinin standart hale gelmesi.
+Agentic AI yaklaşımının benimsenmesi.
+2. Transformer Mimarisi
+İncelenen tüm modeller, farklı optimizasyonlara sahip olsalar da temel olarak Transformer
+mimarisi üzerine inşa edilmiştir.
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+
+Genel işleyiş:
+Metin
+↓
+Tokenization
+↓
+Embedding
+↓
+Positional Encoding
+↓
+Transformer Block
+↓
+Self Attention
+↓
+Feed Forward Network
+↓
+Next Token Prediction 
+Transformer mimarisinin temel bileşenleri:
+Tokenization
+Embedding
+Positional Encoding
+Multi-Head Attention
+Feed Forward Network
+Normalization Katmanları
+Decoder Yapısı
+2026 yılı itibarıyla modeller arasındaki temel farklılıklar Transformer'ın kendisinden değil, üzerine
+eklenen mimari geliştirmelerden kaynaklanmaktadır:
+Sparse MoE
+Dynamic Thinking
+Dynamic Workflows
+Sequence Compression
+Context Caching
+Multi Token Prediction
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+
+Early Fusion
+Subagent Sistemleri
+3. İncelenen Modeller
+Bu rapor kapsamında aşağıdaki modeller incelenmiştir:
+Şirket
+Model
+OpenAI
+GPT-5.6 Sol / Terra / Luna
+Anthropic
+Claude Opus 4.8 / Claude Fable 5
+Google
+Gemini 3.1 Pro / Gemini 3.6 Flash
+Meta
+Llama 4 Maverick / Scout
+DeepSeek
+DeepSeek-V4-Pro / V4-Flash
+Alibaba
+Qwen 3.8-Max
+xAI
+Grok 4.5
+Mistral AI
+Mistral Large 2
+İncelenen modeller, 2026 yılı itibarıyla yapay zekâ sektörünün en gelişmiş sistemlerini temsil
+etmektedir.
+4. Mimari Karşılaştırma
+Model
+Mimari Yaklaşım
+Dikkat Çeken Özellik
+GPT-5.6 Sol
+Agentic AI
+Ultra Mode, Subagents
+Claude Fable 5
+Agentic AI
+Dynamic Workflows
+Gemini 3.1 Pro
+Native Multimodal
+Dynamic Thinking
+Llama 4
+Sparse MoE
+Early Fusion
+• 
+• 
+
+DeepSeek-V4
+Sparse MoE
+Compressed Attention
+Qwen 3.8-Max
+Sparse MoE
+Multi-Token Prediction
+Grok 4.5
+Tool-Centric
+Token Verimliliği
+Mistral Large 2
+Efficient Transformer
+Dynamic Reasoning
+2026 yılı itibarıyla dikkat çeken mimari eğilimler:
+Sparse Mixture of Experts
+Dynamic Reasoning
+Native Multimodality
+Long Context Optimization
+Agentic AI
+Sequence Compression
+Context Caching
+5. Kullanılan Katmanlar
+Tüm modern LLM'ler ortak olarak aşağıdaki katmanları kullanmaktadır:
+Tokenization
+Embedding
+Positional Encoding
+Self Attention
+Transformer Blocks
+Feed Forward Networks
+Next Token Prediction
+Buna ek olarak modellerin kullandığı özel teknikler:
+Teknik
+Kullanıldığı Modeller
+Sparse MoE
+Llama 4, DeepSeek-V4, Qwen 3.8-Max
+Early Fusion
+Llama 4
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+
+Dynamic Thinking
+Gemini 3.1 Pro
+Dynamic Workflows
+Claude Fable 5
+Multi Token Prediction
+Qwen 3.8-Max
+Context Caching
+Gemini 3.1 Pro, DeepSeek-V4
+Sequence Compression
+DeepSeek-V4
+Subagents
+GPT-5.6 Sol
+Ultra Mode
+GPT-5.6 Sol
+Dynamic Reasoning
+GPT, Gemini, Grok, Mistral
+6. Teknik Tercihler
+GPT-5.6
+Ultra Mode
+Subagents
+Max Reasoning Effort
+Claude
+Dynamic Workflows
+Agentic Problem Solving
+Gemini
+Dynamic Thinking
+Native Multimodal
+Search Grounding
+Llama
+Sparse MoE
+Early Fusion
+iRoPE
+DeepSeek
+Compressed Attention
+• 
+◦ 
+◦ 
+◦ 
+• 
+◦ 
+◦ 
+• 
+◦ 
+◦ 
+◦ 
+• 
+◦ 
+◦ 
+◦ 
+• 
+◦ 
+
+Sequence Compression
+mHC (Manifold Constrained Hyper Connections)
+Qwen
+Multi Token Prediction
+Grok
+Yüksek token verimliliği
+Düşük maliyetli ajan iş akışları
+Mistral
+Dynamic Reasoning Effort
+7. Benchmark Karşılaştırmaları
+SWE-Bench Pro
+Çok dosyalı yazılım mühendisliği görevleri:
+Model
+Skor
+Claude Fable 5
+%80.0
+Grok 4.5
+%64.7
+GPT-5.6 Sol
+%64.6
+Claude Fable 5, büyük kod tabanlarını analiz etme ve çok dosyalı yazılım problemlerini çözmede en
+başarılı model olarak öne çıkmaktadır.
+SWE-Bench Verified
+GitHub üzerindeki doğrulanmış hata düzeltmeleri:
+Model
+Skor
+Claude Fable 5
+%95.0
+Claude Opus 4.8
+%87.6
+◦ 
+◦ 
+• 
+◦ 
+• 
+◦ 
+◦ 
+• 
+◦ 
+
+DeepSeek-V4-Pro
+%80.6
+Claude Fable 5, bu benchmark'ta açık ara lider konumdadır.
+Terminal-Bench 2.1
+CLI ve araç kullanım yetenekleri:
+Model
+Skor
+GPT-5.6 Sol
+%88.8
+Claude Fable 5
+%84.3
+GPT-5.5 / Grok 4.5
+~%83.3
+GPT-5.6 Sol, Ultra Mode ve Subagent mimarisi sayesinde terminal tabanlı görevlerde lider
+durumdadır.
+LiveCodeBench
+Rekabetçi programlama ve algoritmik muhakeme:
+Model
+Skor
+DeepSeek-V4-Pro
+%93.5
+Kimi K2.6
+%91.6
+Qwen 3.7-Max
+%91.6
+DeepSeek-V4-Pro, mantıksal sentez ve algoritmik problem çözümünde en başarılı model olarak
+öne çıkmaktadır.
+8. Güçlü ve Zayıf Yönler
+Model
+Güçlü Yönler
+Zayıf Yönler
+GPT-5.6 Sol
+
+Agent görevleri, terminal
+kullanımı
+SWE-Bench performansı Claude'un
+gerisinde
+Claude Fable
+5
+Kodlama ve yazılım mühendisliği
+Terminal görevlerinde GPT gerisinde
+Gemini 3.1
+Pro
+Multimodal ve Search
+Grounding
+Benchmark liderliği bulunmuyor
+Llama 4
+Uzun context ve açık ekosistem
+Frontier modellerin gerisinde
+DeepSeek-V4
+Muhakeme ve maliyet
+Agent görevlerinde daha zayıf
+Qwen 3.8-
+Max
+Çoklu token üretimi
+Daha sınırlı ekosistem
+Grok 4.5
+Token verimliliği
+Kod benchmark'larında lider değil
+Mistral
+Verimlilik
+Daha küçük ekosistem
+Rapor sonuçları göstermektedir ki:
+Artık "tek bir en iyi model" bulunmamaktadır. Modeller, belirli görev alanlarında
+uzmanlaşmaktadır.
+9. Dikkat Çeken Teknolojiler
+Dynamic Reasoning Effort
+Modern modeller, artık her soruya aynı miktarda hesaplama ayırmamaktadır.
+GPT-5.6: Max Reasoning Effort
+Gemini: Dynamic Thinking
+Grok: Reasoning Effort
+Mistral: Dynamic Reasoning
+Bu yaklaşım, hızlı cevap ile derin muhakeme arasında dinamik geçiş yapılmasını sağlamaktadır.
+• 
+• 
+• 
+• 
+• 
+
+Context Caching
+Gemini ve DeepSeek tarafından yoğun şekilde kullanılan bu teknik:
+API maliyetini azaltır.
+Uzun bağlam kullanımını optimize eder.
+Aynı verinin tekrar işlenmesini engeller.
+Multi Token Prediction (MTP)
+Qwen mimarisinde kullanılan bu yöntem:
+Aynı anda birden fazla token tahmin edilmesini sağlar.
+Çıkarım hızını önemli ölçüde artırır.
+Compressed Attention
+DeepSeek'in en dikkat çekici yeniliklerinden biridir.
+Avantajları:
+%90 daha düşük bellek kullanımı.
+Daha düşük cache maliyeti.
+Uzun bağlam optimizasyonu.
+Manifold Constrained Hyper Connections (mHC)
+DeepSeek tarafından geliştirilen bu yöntem:
+Ağ stabilitesini artırır.
+Bilgi kaybını azaltır.
+Eğitim sürecinde daha kararlı davranış sağlar.
+iRoPE
+Llama 4 Scout'un 10 milyon token context'e ulaşmasını sağlayan tekniktir.
+Avantajları:
+Lost in the Middle problemini azaltır.
+Çok uzun bağlamlarda anlamsal ilişkiyi korur.
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+
+Early Fusion
+Llama 4'ün multimodal yaklaşımıdır.
+Metin ve görsel veriler:
+Ayrı işlenmez.
+Eğitimin başlangıcından itibaren aynı ağ içerisinde öğrenilir.
+Ultra Mode ve Subagents
+GPT-5.6 Sol'un en dikkat çekici özelliğidir.
+Bu yapı sayesinde model:
+Alt ajanlar oluşturabilir.
+Görevleri bölebilir.
+Uzun süreli iş akışlarını yönetebilir.
+Sonuç
+İncelenen modeller göstermektedir ki, 2026 yılı itibarıyla büyük dil modelleri arasındaki rekabet
+artık parametre sayıları üzerinden değil;
+Mimari verimlilik,
+Muhakeme yetenekleri,
+Agent davranışları,
+Uzun bağlam yönetimi,
+Multimodal destek,
+Token verimliliği
+üzerinden şekillenmektedir.
+Tüm modeller Transformer temeli üzerine inşa edilmiş olsa da; DeepSeek'in Compressed Attention
+yaklaşımı, Llama'nın Early Fusion ve iRoPE teknikleri, GPT'nin Subagent sistemi ve Claude'un
+Dynamic Workflow mimarisi, modern LLM ekosisteminin geleceğini belirleyen en önemli yenilikler
+olarak öne çıkmaktadır.
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+
+===== Makine_Ogrenmesi_Turleri.pdf =====
+MAKİNE
+ÖĞRENMESİNE GİRİŞ
+Türleri, Uygulama Alanları ve Algoritmalar
+Üzerine Temel Bilgiler
+Makine Öğrenmesi Nedir?
+Makine öğrenmesi (ML), bilgisayarların açıkça programlanmadan veriden öğrenmesini sağlayan 
+algoritmalar bütünüdür. Amaç, geçmiş verilere bakarak yeni örnekler üzerinde tahmin veya karar 
+verebilen modeller geliştirmektir.
+Makine Öğrenmesi Türleri
+Makine öğrenmesi genel olarak üç ana kategoriye ayrılır:
+1. Gözetimli Öğrenme (Supervised Learning)
+Bu yöntemde algoritma, hem girdileri (X) hem de bu girdilere karşılık gelen çıktıları (Y) içeren etiketli 
+verilerle eğitilir.
+Amaç: Yeni girdiler için doğru tahminlerde bulunmak.
+Örnek Algoritmalar: Doğrusal Regresyon, Karar Ağaçları, Destek Vektör Makineleri
+Kullanım Alanları:
+Ev fiyat tahmini (regresyon)
+E-posta spam tespiti (sınıflandırma)
+2. Gözetimsiz Öğrenme (Unsupervised Learning)
+Bu yaklaşımda veriler etiketli değildir. Algoritma, verideki yapıları, örüntüleri ya da grupları keşfetmeye 
+çalışır.
+Amaç: Veri içindeki gizli yapıları ortaya çıkarmak.
+Örnek Algoritmalar: K-Means, Hiyerarşik Kümeleme, PCA
+Kullanım Alanları:
+Müşteri segmentasyonu
+Anomali tespiti
+3. Pekiştirmeli Öğrenme (Reinforcement Learning)
+Bu yöntemde model, bir ortam içinde kararlar alır ve her aksiyon sonrası ödül veya ceza alır. Amaç, 
+toplam ödülü maksimize etmektir.
+
+Amaç: Deneme-yanılma yoluyla en iyi stratejiyi öğrenmek.
+Örnek Alanlar:
+Oyun oynayan yapay zekâlar (örneğin AlphaGo)
+Robotik kontrol sistemleri
+Karşılaştırmalı Özet
+Özellik
+Gözetimli
+Gözetimsiz
+Pekiştirmeli
+Etiketli Veri Gerekir
+Evet
+Hayır
+Hayır
+Amaç
+Tahmin
+Yapı keşfi
+En iyi strateji
+Örnek
+Sınıflandırma, 
+regresyon
+Kümeleme
+Oyun oynama, robot 
+kontrol
+
+===== Transformer_Mimarisi.pdf =====
+ Transformer Neden Geliştirildi?
+RNN ve LSTM gibi modeller veriyi sırayla işler, bu da:
+            Paralel işlemeyi zorlaştırır, eğitimi yavaşlatır.
+            Uzun cümlelerde bilgi kaybına neden olur (vanishing gradient).
+2017 yılında Google araştırmacıları, bu sorunları çözmek için Transformer mimarisini
+tanıttı:
+              → 📄 Makale: Attention s All You Need
+Bu çalışma, doğal dil işleme alanında bir devrim başlattı.
+
+ Transformer Mimarisi Ne Getirdi?
+Transformer mimarisi, kelimeleri sıralı şekilde değil de paralel olarak işler.
+Bu sayede hem hız kazanır hem de uzun bağımlılıkları etkili şekilde öğrenir.
+Transformer mimarisi geliştirildikten çok kısa bir süre sonra, Google Çeviri
+hizmetinin doğruluğu gözle görülür şekilde arttı.
+Artık çeviriler daha doğal, daha bağlama uygun ve anlamlı hale geldi.
+        → Bu, NLP alanında bir dönüm noktasıydı.
+En önemli özelliği Self-Attention mekanizması:
+       Self-Attention sayesinde model, her kelimenin diğer tüm kelimelerle olan ilişkisini
+anlayarak bağlama göre en anlamlı olanları öne çıkarır.
+
+Transformer Nasıl Çalışır? - 1
+Temel Yapı:
+Transformer iki ana bölümden
+oluşur:
+       1. Encoder: Girdi cümleyi işler  
+          ve gizli temsillere çevirir
+       2. Decoder: Bu temsilleri  
+          kullanarak hedef dili üretir
+
+Transformer ile Anlam Temsili ve
+Makine Çevirisi
+Makine çevirisi yapmak aslında anlam aktarmaktır.
+Model bir dilde yazılan cümledeki anlamı anlar ve başka bir dilde bu anlamı en iyi aktaran
+cümleyi oluşturmaya çalışır.
+Bu süreçte iki temel yapı kullanılır:
+           1. Encoder: Kaynak dildeki cümleyi alır, sayısal verilere çevirir ve anlam temsili  
+       oluşturur.
+           2. Decoder: Encoder’dan gelen anlam temsili kullanarak hedef dilde anlamlı ve doğru    
+       cümleyi üretir.
+Model, bu işlemi öğrenirken büyük miktarda eşleştirilmiş veri kullanır; örneğin:
+         "Bu Türkçe cümle" ⇄ "This English sentence" gibi.
+Böylece model, kelimelerin yüzeysel karşılıkları yerine, cümlenin altında yatan anlamı
+öğrenir ve bu anlamı hedef dilde en doğru şekilde ifade etmeyi amaçlar
+
+Transformer Nasıl Çalışır? - 2
+Her encoder ve decoder, katmanlar
+halinde şu bileşenleri içerir:
+Multi-Head Self-Attention:
+       → Her kelimenin diğer kelimelerle   
+       olan ilişkisini öğrenir.
+Feed Forward Neural Network:
+       → Her pozisyondaki bilgi  
+      dönüştürülür
+Layer 
+Normalization 
++ 
+Residual
+Connections:
+      → Derin katmanlarda bilgi kaybını  
+      engeller
+
+ Self-Attention Ne İşe Yarar?
+Self-Attention, bir cümledeki her kelimenin, diğer tüm kelimelerle olan ilişkisini
+değerlendirir.
+Her kelime, cümledek dğer tüm kelmeler "görür"
+Aralarındaki bağlantı gücünü hesaplar
+Böylece model, hangi kelimenin hangi bağlamda daha önemli olduğunu öğren
+Bu sayede "o", "bu", "şunu" gibi bağlamsal anlamlar doğru çözülür
+Örnek:
+          “Ali kitabı Ayşe’ye verdi çünkü o okumayı seviyordu.”
+           → Buradaki "o" kim? Ali mi, Ayşe mi? 
+           → Self-Attention, “o” ile “Ayşe” arasında güçlü bir ilişki olduğunu öğrenir.
+
+Transformer’ın Gücü ve Açığı
+Transformer mimarisi, veriyi paralel olarak işler.
+Bu sayede eğitim süresi büyük ölçüde kısalır ve uzun bağlamlar öğrenilebilir.
+Ancak bu paralellik, önemli bir bilgiyi kaybettirir:
+       → Kelimelerin hangi sırada geldiği bilgisi.
+“Ben kitabı okudum.” ≠ “Kitabı ben okudum.”
+ → Her ne kadar benzer kelimelerden oluşsalar da anlamları farklıdır.
+ → Transformer bunu doğrudan anlayamaz çünkü sıralama doğuştan modelde yoktur.
+Transformer modelleri, bu eksikliği Positional Encoding ile telafi eder.
+Her kelime vektörüne, bulunduğu konumu temsil eden bir pozisyon vektörü eklenir.
+Bu vektörler sayesinde model, kelimenin cümle içindeki yerini öğrenebilir.
+ Çözüm: Positional Encoding
+
+===== Yapay_Zeka_Temelleri_Notlari.pdf =====
+Yapay Zekâ Temelleri Notları
+Statistics
+Makine öğrenmesinin temelinde veri bulunmaktadır. Bir modelin başarısı, kullanılan veri setinin kalitesi ve
+yapısıyla doğrudan ilişkilidir. Bu nedenle bir modeli eğitmeden önce veri setinin istatistiksel olarak
+incelenmesi gerekir.
+İncelenmesi gereken temel kavramlar:
+Ortalama (Mean)
+Bir veri setindeki tüm değerlerin toplanıp eleman sayısına bölünmesiyle elde edilir.
+Örnek:
+10, 20, 30, 40, 50
+Ortalama = (10+20+30+40+50) / 5 = 30 
+Veri setinin genel eğilimini anlamak için kullanılır.
+Medyan (Median)
+Veriler sıralandığında ortada bulunan değerdir.
+Örnek:
+10, 20, 30, 40, 100
+Medyan = 30 
+Özellikle aykırı değerlerin bulunduğu veri setlerinde ortalamadan daha güvenilir sonuçlar verebilir.
+Mod (Mode)
+Bir veri setinde en sık tekrar eden değerdir.
+Örnek:
+1, 2, 2, 3, 4
+Mod = 2 
+
+Kategorik verilerin analizinde sıklıkla kullanılmaktadır.
+Varyans (Variance)
+Verilerin ortalamadan ne kadar uzaklaştığını ölçen değerdir.
+Düşük varyans → Veriler birbirine yakın.
+Yüksek varyans → Veriler birbirinden uzak.
+Standart Sapma (Standard Deviation)
+Varyansın kareköküdür ve veri dağılımının ne kadar geniş olduğunu gösterir.
+Düşük Standart Sapma
+↓
+Veriler birbirine yakın
+Yüksek Standart Sapma
+↓
+Veriler daha dağınık 
+Makine öğrenmesinde veri setini anlamak ve standardizasyon işlemlerini gerçekleştirmek için önemlidir.
+Veri Dağılımı (Data Distribution)
+Verilerin hangi aralıklarda yoğunlaştığını gösterir.
+Örnek:
+Yaş:
+18-25 -> Çok fazla
+26-40 -> Orta
+41-60 -> Az 
+Veri dağılımı incelenmeden model eğitmek, modelin belirli veri gruplarına karşı önyargılı olmasına neden
+olabilir.
+Aykırı Değerler (Outliers)
+Genel veri dağılımından oldukça farklı olan verilerdir.
+• 
+• 
+
+Örnek:
+Maaşlar:
+20.000
+22.000
+24.000
+26.000
+500.000
+Buradaki 500.000 değeri aykırı değer olarak değerlendirilebilir. 
+Aykırı değerler bazı modellerin performansını olumsuz etkileyebilir ve veri ön işleme aşamasında
+incelenmeleri gerekir.
+Veri Dengesizliği (Imbalanced Dataset)
+Bir veri setindeki sınıfların eşit dağılmaması durumudur.
+Örnek:
+100.000 Görüntü
+95.000 Kedi
+5.000 Köpek 
+Bu durumda model sürekli "Kedi" tahmini yapmaya eğilim gösterebilir. Özellikle sağlık, dolandırıcılık
+tespiti ve güvenlik uygulamalarında veri dengesizliği kritik bir problemdir.
+Veri Dağılımı Neden Önemlidir?
+Veri dağılımını incelememizin sebebi:
+Modelin neyi öğrenmeye çalıştığını anlamaktır.
+Örneğin:
+Yaş: 18-30
+Maaş: 15.000-250.000
+Boy: 150-200
+Bu özelliklerin ölçekleri birbirinden oldukça farklıdır. 
+• 
+
+Normalization
+Verileri belirli bir aralığa sıkıştırma işlemidir.
+150.000
+↓
+0.75
+Genellikle 0 ile 1 aralığına dönüştürülür. 
+Avantajları:
+Daha hızlı eğitim.
+Daha stabil Gradient değerleri.
+Optimizer'ların daha verimli çalışması.
+Standardization
+Verilerin ortalamasını 0, standart sapmasını 1 olacak şekilde dönüştürür.
+Ortalama = 0
+Standart Sapma = 1 
+Özellikle;
+Neural Network
+Logistic Regression
+SVM
+gibi algoritmalarda oldukça yaygın kullanılmaktadır.
+Önemli Not
+Bir veri bilimci veya ML mühendisi, veri setine bakarak şu sorulara cevap verebilmelidir:
+Veri dengeli mi?
+Eksik veri var mı?
+Aykırı değerler var mı?
+Normalizasyon gerekli mi?
+Standardizasyon gerekli mi?
+Veri seti modeli yanıltabilir mi?
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+
+ML Basics
+Machine Learning (Makine Öğrenmesi), bilgisayarların açıkça programlanmadan verilerden öğrenmesini
+sağlayan yöntemlerin genel adıdır.
+Temel iş akışı:
+Veri
+↓
+Model
+↓
+Tahmin
+↓
+Loss
+↓
+Öğrenme
+↓
+Daha iyi tahmin 
+Model Nedir?
+Model, verilerden örüntüler öğrenen matematiksel yapılardır.
+Örnekler:
+Linear Regression
+Logistic Regression
+Random Forest
+Neural Network
+Not: Transformer, Neural Network tabanlı modern bir mimaridir.
+Örnek:
+Fotoğraf
+↓
+Model
+↓
+%98 Kedi 
+• 
+• 
+• 
+• 
+
+Parametre Nedir?
+Parametreler, modelin eğitim sırasında öğrendiği sayısal değerlerdir. Parametreler genellikle Weight ve
+Bias değerlerinden oluşmaktadır.
+Örnek:
+w1
+w2
+w3
+... 
+GPT modellerinde milyarlarca parametre bulunmaktadır.
+Önemli nokta:
+Parametre sayısının fazla olması tek başına modelin daha iyi olduğu anlamına gelmez.
+Parametre sayısı arttıkça:
+Öğrenme kapasitesi artar.
+Bellek ihtiyacı artar.
+Eğitim süresi artar.
+Overfitting riski artabilir.
+Hyperparameter Nedir?
+Model tarafından öğrenilmeyen, geliştirici tarafından belirlenen değerlerdir.
+Örnekler:
+learning_rate = 0.001
+batch_size = 32
+epochs = 50
+optimizer = "AdamW" 
+Learning Rate
+Modelin Weight'lerini güncellerken ne kadar büyük adımlar atacağını belirleyen Hyperparameter'dır.
+• 
+• 
+• 
+• 
+
+learning_rate = 0.001 
+Çok büyükse model kararsız davranabilir.
+Çok küçükse eğitim süresi oldukça uzayabilir.
+Batch Size
+Modelin tek seferde göreceği veri sayısını ifade eder.
+1000 veri
+Batch Size = 100
+↓
+10 Batch 
+Küçük Batch Size:
+Daha az bellek kullanır.
+Daha gürültülü öğrenme sağlar.
+Büyük Batch Size:
+Daha fazla bellek kullanır.
+Daha stabil eğitim sağlayabilir.
+Epochs
+Modelin tüm veri setini kaç kez göreceğini ifade eder.
+epochs = 50
+1000 veri
+↓
+1 Epoch
+↓
+Tüm verileri bir kez gördü. 
+Epoch sayısının fazla olması her zaman daha iyi sonuç anlamına gelmez. Çok fazla Epoch, Overfitting'e
+neden olabilir.
+• 
+• 
+• 
+• 
+• 
+• 
+
+Optimizer
+Weight'lerin nasıl güncelleneceğini belirleyen algoritmalardır.
+optimizer = AdamW() 
+En yaygın Optimizer'lar:
+SGD
+Adam
+AdamW
+RMSProp
+Training
+Training (Eğitim), modelin parametrelerini sürekli güncelleyerek daha iyi tahminler yapmayı öğrenmesidir.
+Temel döngü:
+Tahmin
+↓
+Loss
+↓
+Backpropagation
+↓
+Optimizer
+↓
+Weight Güncellemesi 
+Train / Validation / Test
+Örnek:
+100.000 Veri
+70.000 Train
+15.000 Validation
+15.000 Test 
+• 
+• 
+• 
+• 
+
+Train
+Model burada öğrenir.
+Validation
+Modelin eğitim sırasında ne kadar iyi performans gösterdiğini ölçer.
+Epoch 20 -> %90
+Epoch 30 -> %95
+Epoch 40 -> %88 
+Bu durumda model Overfitting yapıyor olabilir.
+Test
+Modelin daha önce hiç görmediği veriler üzerinde gerçek performansını ölçmek için kullanılır.
+Validation ve Test Arasındaki Fark
+Validation:
+Model geliştirilirken kullanılır.
+Test:
+Model tamamen bittikten sonra yalnızca bir kez kullanılmalıdır.
+Neural Networks
+Neural Network'ler, insan beyninden esinlenilerek geliştirilmiş matematiksel yapılardır.
+Temel yapı:
+Input Layer
+↓
+Hidden Layer
+↓
+Hidden Layer
+↓
+Output Layer 
+• 
+• 
+
+Layer Nedir?
+Layer, verilerin işlendiği katmanlardır.
+Layer-1 -> Kenarlar
+Layer-2 -> Şekiller
+Layer-3 -> Nesneler 
+Weight Nedir?
+Weight'ler, modelin öğrendiği en önemli sayılardır.
+Kulak = 0.9
+Kanat = -0.8
+Kuyruk = 1.2 
+Aslında modelin öğrendiği şeyler Weight'lerdir.
+Forward Pass
+Modelin tahmin yapmasıdır.
+Veri
+↓
+Layer'lar
+↓
+Weight'ler
+↓
+Tahmin 
+Backpropagation
+Model hata yaptıktan sonra:
+"Bu hata neden oluştu?"
+sorusuna cevap arar ve Weight'leri günceller.
+
+Loss Functions
+Loss Function, modelin ne kadar hata yaptığını gösteren matematiksel fonksiyondur.
+Gerçek Sonuç = Kedi
+Tahmin = Köpek
+↓
+Loss = Büyük 
+veya:
+Gerçek Sonuç = Kedi
+Tahmin = Kedi
+↓
+Loss = Küçük 
+Temel amaç:
+Loss değerini mümkün olduğunca azaltmaktır.
+Yaygın Loss Fonksiyonları
+MSE (Regression)
+MAE
+Cross Entropy
+Binary Cross Entropy
+Accuracy Neden Yeterli Değildir?
+1000 kişi
+990 sağlıklı
+10 hasta 
+Model herkese:
+• 
+• 
+• 
+• 
+
+Sağlıklısın.
+derse;
+Accuracy = %99 
+olabilir.
+Bu nedenle:
+Precision
+Recall
+F1 Score
+kullanılmaktadır.
+Precision
+Modelin pozitif olarak tahmin ettiği örneklerin ne kadarının gerçekten pozitif olduğunu gösterir.
+Model:
+10 kişiye "Hasta" dedi.
+↓
+8'i gerçekten hasta.
+↓
+Precision = %80 
+Soru olarak:
+"Hasta dediğim insanların kaçı gerçekten hasta?"
+şeklinde düşünülebilir.
+Recall
+Gerçek pozitif örneklerin ne kadarını yakalayabildiğimizi gösterir.
+• 
+• 
+• 
+
+Gerçekte 20 hasta var.
+↓
+Model bunların 15'ini buldu.
+↓
+Recall = %75 
+Soru olarak:
+"Gerçek hastaların ne kadarını bulabildim?"
+şeklinde düşünülebilir.
+F1 Score
+Precision ve Recall'un dengeli bir şekilde değerlendirilmesini sağlayan metriktir.
+Özellikle;
+Sağlık sistemleri
+Dolandırıcılık tespiti
+Siber güvenlik
+Anomali tespiti
+gibi alanlarda oldukça önemlidir.
+Accuracy yüksek olsa bile Precision, Recall ve F1 Score düşük olabilir.
+Bu nedenle modern makine öğrenmesi projelerinde yalnızca Accuracy metriğine güvenilmez.
+Gradient Descent
+Gradient Descent, Loss'u azaltmak için hangi yönde ilerlememiz gerektiğini belirleyen algoritmadır.
+Dağın tepesindesin.
+↓
+En aşağı inmeye çalışıyorsun.
+↓
+Her adımda en dik yönü seçiyorsun. 
+• 
+• 
+• 
+• 
+
+Bu süreç:
+Loss = 100
+↓
+Loss = 50
+↓
+Loss = 20
+↓
+Loss = 5
+↓
+Loss = 1 
+şeklinde ilerler.
+Gradient Nedir?
+Gradient, Loss fonksiyonunun parametrelere göre türevidir ve Weight'lerin hangi yönde güncellenmesi
+gerektiğini gösterir.
+Deep Learning ile İlişkisi
+Gradient Descent, özellikle Deep Learning alanının en önemli algoritmalarından biridir. Günümüzde
+Neural Network'lerin ve büyük dil modellerinin eğitimi sırasında Weight'lerin güncellenmesi için Gradient
+Descent ve türevleri kullanılmaktadır.
+Örneğin:
+CNN
+RNN
+Transformer
+GPT
+BERT
+Llama
+gibi modern mimarilerin tamamında Gradient Descent mantığı kullanılmaktadır.
+Gradient Descent olmadan Neural Network'lerin öğrenmesi mümkün değildir.
+Learning Rate
+Gradient Descent'in ne kadar büyük adımlar atacağını belirler.
+• 
+• 
+• 
+• 
+• 
+• 
+
+learning_rate = 0.1 
+Çok büyükse model kararsız olabilir.
+Çok küçükse eğitim çok uzun sürebilir.
+Gradient Descent Türleri
+Batch Gradient Descent
+Stochastic Gradient Descent (SGD)
+Mini Batch Gradient Descent
+Günümüzde Mini Batch yaklaşımı en yaygın kullanılan yöntemlerden biridir.
+Optimizers
+Optimizer, Gradient Descent bilgisini kullanarak Weight'leri güncelleyen algoritmalardır.
+Gradient
+↓
+Optimizer
+↓
+Weight Güncellemesi 
+SGD
+Basit.
+Hızlı.
+Düşük bellek kullanımı.
+Adam
+Günümüzde oldukça yaygın.
+Öğrenme oranını adaptif olarak ayarlayabilir.
+AdamW
+Transformer ve LLM dünyasında oldukça popülerdir.
+Weight Decay desteği bulunmaktadır.
+Weight Decay mekanizması sayesinde Overfitting'i azaltmaya yardımcı olabilir.
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+
+RMSProp
+Özellikle RNN modellerinde kullanılmaktadır.
+Önemli Ayrım
+Gradient Descent, hangi yöne gidileceğini söyler.
+Optimizer, o yöne nasıl gidileceğini belirler.
+Activation Functions
+Activation Function'lar, Neural Network'lerin doğrusal olmayan (Non-linear) problemleri çözebilmesini
+sağlar.
+Eğer Activation Function kullanılmazsa:
+Linear
+↓
+Linear
+↓
+Linear
+↓
+Sonuç yine Linear 
+Bu nedenle Neural Network'ler karmaşık ilişkileri öğrenemez.
+ReLU
+En popüler Activation Function'lardan biridir.
+x < 0
+↓
+0
+x > 0
+↓
+x 
+Örnek:
+• 
+
+-10 -> 0
+5 -> 5
+20 -> 20 
+Avantajları:
+Basit
+Hızlı
+Hesaplama maliyeti düşük
+GELU
+Modern Transformer modellerinde yaygın olarak kullanılmaktadır.
+ReLU: "Ya hep ya hiç."
+GELU: "Bu bilginin bir kısmını kullanabilirim." 
+GPT ve BERT gibi modellerde sıklıkla kullanılmaktadır.
+Activation Function'lar Nasıl Karar Veriyor?
+Önemli bir nokta:
+Activation Function'ların bir zekâsı yoktur.
+Öğrenmeyi sağlayan:
+Weight'ler
+Loss
+Backpropagation
+Optimizer
+Activation Function ise yalnızca matematiksel dönüşüm uygular.
+• 
+• 
+• 
+• 
+• 
+• 
+• 
+
+Büyük Resim
+Statistics
+↓
+Veri Ön İşleme
+↓
+Machine Learning
+↓
+Neural Network
+↓
+Forward Pass
+↓
+Loss
+↓
+Backpropagation
+↓
+Gradient
+↓
+Optimizer
+↓
+Weight Update
+↓
+Model Eğitildi. 
