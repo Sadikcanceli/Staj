@@ -1,0 +1,8 @@
+sentence-transformers
+pymongo
+numpy
+fastapi
+uvicorn
+requests
+pydantic
+torch

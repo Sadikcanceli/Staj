@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sagopa Kajmer AI — RAG Persona Chatbot</title>
+    <meta name="description" content="Sagopa Kajmer'in felsefesi ve üslubuyla sohbet eden yapay zeka chatbot">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">🎤</span>
+                <div class="logo-text">
+                    <h1>Sagopa Kajmer AI</h1>
+                    <span class="logo-badge">Kaf-Kef</span>
+                </div>
+            </div>
+            <p class="subtitle">RAG Persona Chatbot</p>
+        </header>
+
+        <main class="chat-container">
+            <div id="chat-box" class="chat-box">
+                <div class="welcome-message">
+                    <div class="welcome-icon">🎙️</div>
+                    <h2>Merhaba, ben Sagopa Kajmer.</h2>
+                    <p>Melankolinin, sokağın ve hayatın derinliklerinden konuşalım. Bir şey sor, bir derdini anlat, bir düşünceni paylaş...</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="input-container">
+            <div class="input-wrapper">
+                <input type="text" id="message-input" placeholder="Bir mesaj yaz, Sago dinliyor..." autocomplete="off" autofocus>
+                <button id="send-button" class="send-btn" aria-label="Gönder">
+                    <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </footer>
+    </div>
+    <script src="/static/app.js"></script>
+</body>
+</html>

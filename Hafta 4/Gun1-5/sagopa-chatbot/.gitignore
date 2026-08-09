@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environment
+venv/
+.env/
+
+# AI Models (büyük dosyalar)
+ai_models/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data (üretilen dosyalar — isteğe bağlı)
+# data/lyrics.json
+# data/lyrics_temiz.json
+# data/chunks.json
